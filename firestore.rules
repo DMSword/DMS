@@ -1,0 +1,97 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global safety net: default deny everything
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        (request.auth.token.email_verified == true && request.auth.token.email == 'digitalsuresh260@gmail.com') ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidInquirySource(src) {
+      return src in ['contact', 'roas-calculator', 'service-finder', 'seo-audit'];
+    }
+
+    function isValidInquiryStatus(st) {
+      return st in ['new', 'reviewing', 'replied', 'archived'];
+    }
+
+    function isValidInquiryShape(data) {
+      return data.keys().hasAll([
+          'fullName', 'companyName', 'email', 'phone', 'websiteUrl', 'industry',
+          'services', 'budget', 'details', 'source', 'status', 'adminNotes',
+          'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'fullName', 'companyName', 'email', 'phone', 'websiteUrl', 'industry',
+          'services', 'budget', 'details', 'source', 'status', 'adminNotes',
+          'createdAt', 'updatedAt'
+        ]) &&
+        data.fullName is string && data.fullName.size() >= 2 && data.fullName.size() <= 120 &&
+        data.companyName is string && data.companyName.size() <= 140 &&
+        data.email is string && data.email.size() >= 5 && data.email.size() <= 180 &&
+          data.email.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$') &&
+        data.phone is string && data.phone.size() <= 40 &&
+        data.websiteUrl is string && data.websiteUrl.size() <= 260 &&
+        data.industry is string && data.industry.size() <= 100 &&
+        data.services is list && data.services.size() >= 1 && data.services.size() <= 8 &&
+          data.services[0] is string && data.services[0].size() >= 1 && data.services[0].size() <= 80 &&
+        data.budget is string && data.budget.size() <= 80 &&
+        data.details is string && data.details.size() >= 15 && data.details.size() <= 3000 &&
+        data.source is string && data.source.size() <= 40 && isValidInquirySource(data.source) &&
+        data.status is string && data.status.size() <= 20 && isValidInquiryStatus(data.status) &&
+        data.adminNotes is string && data.adminNotes.size() <= 2000 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    // Contact form inquiries: public validated create; admin-only PII read/list/update/delete
+    match /inquiries/{inquiryId} {
+      allow create: if isValidId(inquiryId) &&
+        isValidInquiryShape(incoming()) &&
+        incoming().status == 'new' &&
+        incoming().adminNotes == '' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+
+      allow get: if isAdmin() && isValidId(inquiryId);
+      allow list: if isAdmin();
+
+      allow update: if isAdmin() &&
+        isValidId(inquiryId) &&
+        isValidInquiryShape(incoming()) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'adminNotes', 'updatedAt']);
+
+      allow delete: if isAdmin() && isValidId(inquiryId);
+    }
+
+    // Admin roster: managed outside client SDKs only
+    match /admins/{adminId} {
+      allow get: if isSignedIn() && isValidId(adminId) && (request.auth.uid == adminId || isAdmin());
+      allow list, create, update, delete: if false;
+    }
+  }
+}

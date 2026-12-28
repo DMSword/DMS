@@ -1,0 +1,130 @@
+{
+  "entities": {
+    "Inquiry": {
+      "title": "Inquiry",
+      "description": "A project inquiry submitted through the Digital Marketing Sword contact form, including optional context from interactive calculators or audits.",
+      "type": "object",
+      "properties": {
+        "fullName": {
+          "type": "string",
+          "description": "Submitter full name",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "companyName": {
+          "type": "string",
+          "description": "Company or brand name",
+          "maxLength": 140
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Work email address",
+          "minLength": 5,
+          "maxLength": 180,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"
+        },
+        "phone": {
+          "type": "string",
+          "description": "Optional phone number",
+          "maxLength": 40
+        },
+        "websiteUrl": {
+          "type": "string",
+          "description": "Optional website URL",
+          "maxLength": 260
+        },
+        "industry": {
+          "type": "string",
+          "description": "Optional industry sector",
+          "maxLength": 100
+        },
+        "services": {
+          "type": "array",
+          "description": "Selected service names (1 to 8 items)"
+        },
+        "budget": {
+          "type": "string",
+          "description": "Estimated budget tier",
+          "maxLength": 80
+        },
+        "details": {
+          "type": "string",
+          "description": "Project goals, bottlenecks, and timeline",
+          "minLength": 15,
+          "maxLength": 3000
+        },
+        "source": {
+          "type": "string",
+          "description": "Origin page or interactive tool that prefilled the inquiry",
+          "enum": ["contact", "roas-calculator", "service-finder", "seo-audit"],
+          "maxLength": 40
+        },
+        "status": {
+          "type": "string",
+          "description": "Admin workflow status",
+          "enum": ["new", "reviewing", "replied", "archived"],
+          "maxLength": 20
+        },
+        "adminNotes": {
+          "type": "string",
+          "description": "Internal admin follow-up notes",
+          "maxLength": 2000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last update timestamp"
+        }
+      },
+      "required": [
+        "fullName",
+        "companyName",
+        "email",
+        "phone",
+        "websiteUrl",
+        "industry",
+        "services",
+        "budget",
+        "details",
+        "source",
+        "status",
+        "adminNotes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Read-only roster document granting admin access to the inquiries inbox.",
+      "type": "object",
+      "properties": {
+        "role": {
+          "type": "string",
+          "enum": ["admin"],
+          "maxLength": 20
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/inquiries/{inquiryId}": {
+      "schema": { "$ref": "Inquiry" },
+      "description": "Persistent contact form inquiries. Public create with strict validation; admin-only read, list, update, and delete."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "AdminUser" },
+      "description": "Admin RBAC roster managed outside client SDKs."
+    }
+  }
+}
