@@ -61,7 +61,7 @@ export function MetaAdsPage() {
           <h1 className="font-display mt-4 max-w-4xl text-[clamp(2.4rem,4.6vw,4.25rem)] leading-[1.04] font-extrabold text-white">
             Reach the right people. Create the right impact.
           </h1>
-          <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#98A6BD] sm:text-lg">
+          <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#B2C0D4] sm:text-lg">
             Where sharp creative strategy meets disciplined audience sequencing across Facebook and
             Instagram.
           </p>
@@ -94,7 +94,7 @@ export function MetaAdsPage() {
                   type="button"
                   onClick={() => setActiveId(stage.id)}
                   className={`cursor-pointer rounded-lg px-4 py-2 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
-                    stage.id === activeId ? 'bg-[#1266F1] text-white' : 'text-[#98A6BD] hover:text-white'
+                    stage.id === activeId ? 'bg-[#1266F1] text-white' : 'text-[#B2C0D4] hover:text-white'
                   }`}
                 >
                   {stage.stage}
@@ -155,7 +155,7 @@ export function MetaAdsPage() {
                 <h3 className="font-display mt-3 text-3xl font-extrabold text-white">
                   {active.title}
                 </h3>
-                <p className="mt-4 text-base leading-relaxed text-[#98A6BD]">{active.objective}</p>
+                <p className="mt-4 text-base leading-relaxed text-[#B2C0D4]">{active.objective}</p>
 
                 <dl className="mt-8 grid grid-cols-1 gap-6 border-t border-white/10 pt-6 sm:grid-cols-2 text-sm">
                   <div>

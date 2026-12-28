@@ -34,9 +34,9 @@ export function ProcessPage() {
             text="A DISCIPLINED SYSTEM FROM AUDIT TO SCALE."
             highlightWords={['AUDIT', 'SCALE.']}
             highlightClassName="sv-energy-text"
-            className="font-experimental mt-4 max-w-4xl text-[clamp(2.4rem,5.4vw,4.9rem)] font-extrabold leading-[0.98] tracking-[-0.03em] text-white"
+            className="font-experimental mt-4 max-w-4xl text-[clamp(2.4rem,5.4vw,4.9rem)] font-extrabold leading-[0.98] tracking-[-0.02em] text-white"
           />
-          <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#98A6BD]">
+          <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#B2C0D4]">
             Every engagement runs on clear diagnostic milestones, transparent tracking, and
             disciplined optimization loops.
           </p>
@@ -70,7 +70,7 @@ export function ProcessPage() {
                   <p className="text-base leading-relaxed text-white/85">{stage.description}</p>
                   <div className="grid grid-cols-1 gap-4 border-t border-white/10 pt-5 sm:grid-cols-2">
                     <div>
-                      <p className="font-mono-tech text-[10px] text-[#98A6BD] uppercase">Focus</p>
+                      <p className="font-mono-tech text-[11px] text-[#B2C0D4] uppercase">Focus</p>
                       <ul className="mt-2 space-y-1 text-xs text-white/80">
                         {stage.focus.map((f) => (
                           <li key={f}>· {f}</li>
@@ -78,7 +78,7 @@ export function ProcessPage() {
                       </ul>
                     </div>
                     <div>
-                      <p className="font-mono-tech text-[10px] text-[#D9A52A] uppercase">Outcome</p>
+                      <p className="font-mono-tech text-[11px] text-[#D9A52A] uppercase">Outcome</p>
                       <p className="mt-2 text-xs font-semibold text-white">{stage.outcome}</p>
                     </div>
                   </div>
@@ -88,7 +88,7 @@ export function ProcessPage() {
           </div>
 
           <div className="mt-14 flex flex-wrap items-center justify-between gap-6">
-            <p className="text-sm text-[#98A6BD]">
+            <p className="text-sm text-[#B2C0D4]">
               Ready to run Stage 01 (Discover) on your business?
             </p>
             <MagneticButton>

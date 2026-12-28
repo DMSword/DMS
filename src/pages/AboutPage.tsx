@@ -5,6 +5,8 @@ import { PageMeta } from '../components/PageMeta';
 import { KineticText } from '../components/KineticText';
 import { MagneticButton } from '../components/MagneticButton';
 import { OfficialMascot } from '../components/OfficialMascot';
+import { EnergyField } from '../components/EnergyField';
+import { TiltFrame } from '../components/TiltFrame';
 
 const PILLARS = [
   {
@@ -49,6 +51,7 @@ export function AboutPage() {
           <div className="absolute inset-0 bg-gradient-to-t from-[#05070D] via-[#05070D]/55 to-[#05070D]/35" />
           <div className="absolute inset-0 bg-gradient-to-r from-[#05070D]/90 via-[#05070D]/40 to-transparent" />
         </div>
+        <EnergyField density={28} className="z-[1] opacity-55" />
 
         <div className="relative z-10 mx-auto w-full max-w-[1400px] px-6 sm:px-8 lg:px-12">
           <p className="font-mono-tech text-[11px] text-[#D9A52A] uppercase">
@@ -60,7 +63,7 @@ export function AboutPage() {
             text="BUILT TO CUT THROUGH DIGITAL NOISE."
             highlightWords={['DIGITAL', 'NOISE.']}
             highlightClassName="sv-energy-text"
-            className="font-experimental mt-4 max-w-4xl text-[clamp(2.5rem,5.5vw,5rem)] font-extrabold leading-[0.98] tracking-[-0.03em] text-white"
+            className="font-experimental mt-4 max-w-4xl text-[clamp(2.5rem,5.5vw,5rem)] font-extrabold leading-[0.98] tracking-[-0.02em] text-white"
           />
           <p className="mt-6 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg">
             Digital Marketing Sword blends the precision of a performance studio with the visual
@@ -92,17 +95,19 @@ export function AboutPage() {
           </div>
 
           <div className="lg:col-span-5 flex flex-col items-start lg:items-end">
-            <div className="w-full border border-[#07152E]/12 bg-[#05070D] p-10 text-center text-white">
-              <div className="mx-auto h-40 w-40">
-                <OfficialMascot variant="mascot" className="h-full w-full" />
+            <TiltFrame maxTilt={6} className="w-full">
+              <div className="w-full border border-[#07152E]/12 bg-[#05070D] p-10 text-center text-white shadow-[0_28px_70px_rgba(7,21,46,0.22)]">
+                <div className="mx-auto h-40 w-40">
+                  <OfficialMascot variant="mascot" className="h-full w-full" />
+                </div>
+                <p className="font-mono-tech mt-6 text-[11px] text-[#D9A52A] uppercase">
+                  Official Brand Identity
+                </p>
+                <p className="mt-2 text-sm text-[#B2C0D4]">
+                  Confidence, strategic intellect, and precision execution—never generic stock imagery.
+                </p>
               </div>
-              <p className="font-mono-tech mt-6 text-[10px] text-[#D9A52A] uppercase">
-                Official Brand Identity
-              </p>
-              <p className="mt-2 text-sm text-[#98A6BD]">
-                Confidence, strategic intellect, and precision execution—never generic stock imagery.
-              </p>
-            </div>
+            </TiltFrame>
           </div>
         </div>
       </section>
@@ -126,7 +131,7 @@ export function AboutPage() {
                 <h3 className="font-experimental mt-4 text-2xl font-bold text-white sm:text-3xl">
                   {p.title}
                 </h3>
-                <p className="mt-4 max-w-md text-sm leading-relaxed text-[#98A6BD] sm:text-base">
+                <p className="mt-4 max-w-md text-sm leading-relaxed text-[#B2C0D4] sm:text-base">
                   {p.copy}
                 </p>
               </div>
@@ -146,7 +151,7 @@ export function AboutPage() {
               <h2 className="font-experimental mt-3 text-3xl font-extrabold text-white sm:text-4xl">
                 Built by strategists, creatives, and builders.
               </h2>
-              <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#98A6BD]">
+              <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#B2C0D4]">
                 Official team profiles, credentials, and founding timeline slots are intentionally
                 reserved for verified studio records—never fabricated bios or placeholder names.
               </p>

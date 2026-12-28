@@ -72,7 +72,7 @@ export function RoasCalculator() {
             <h2 className="font-experimental mt-3 text-3xl font-extrabold text-white sm:text-4xl">
               ROAS &amp; Ad-Budget Simulator
             </h2>
-            <p className="mt-2 max-w-2xl text-xs text-[#98A6BD]">
+            <p className="mt-2 max-w-2xl text-xs text-[#B2C0D4]">
               Stress-test acquisition assumptions before deploying budget. Outputs are planning
               models—not guaranteed results.
             </p>
@@ -168,7 +168,7 @@ export function RoasCalculator() {
                 { label: 'Modelled ROAS', value: `${metrics.roas.toFixed(2)}x` },
               ].map((stat) => (
                 <div key={stat.label} className="bg-[#05070D] p-5">
-                  <p className="font-mono-tech text-[10px] text-[#98A6BD] uppercase">{stat.label}</p>
+                  <p className="font-mono-tech text-[11px] text-[#B2C0D4] uppercase">{stat.label}</p>
                   <p className="font-mono mt-2 text-2xl font-bold tabular-nums text-white">
                     {stat.value}
                   </p>
@@ -189,11 +189,11 @@ export function RoasCalculator() {
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={chartData} layout="vertical" margin={{ left: 16, right: 16 }}>
                     <CartesianGrid stroke="rgba(255,255,255,0.06)" horizontal={false} />
-                    <XAxis type="number" stroke="#98A6BD" fontSize={11} tickLine={false} />
+                    <XAxis type="number" stroke="#B2C0D4" fontSize={11} tickLine={false} />
                     <YAxis
                       type="category"
                       dataKey="name"
-                      stroke="#98A6BD"
+                      stroke="#B2C0D4"
                       fontSize={11}
                       tickLine={false}
                       width={116}
@@ -218,7 +218,7 @@ export function RoasCalculator() {
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-4">
-              <p className="text-xs text-[#98A6BD]">
+              <p className="text-xs text-[#B2C0D4]">
                 Want our strategists to pressure-test this model?
               </p>
               <MagneticButton>

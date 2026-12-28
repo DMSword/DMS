@@ -92,7 +92,7 @@ export function ContentMarketingPage() {
                   type="button"
                   onClick={() => setActiveId(fmt.id)}
                   className={`flex w-full cursor-pointer items-center justify-between px-3 py-5 text-left transition-colors ${
-                    fmt.id === activeId ? 'bg-[#07152E] text-white' : 'text-[#98A6BD] hover:text-white'
+                    fmt.id === activeId ? 'bg-[#07152E] text-white' : 'text-[#B2C0D4] hover:text-white'
                   }`}
                 >
                   <span className="font-display text-xl font-bold">{fmt.label}</span>
@@ -107,7 +107,7 @@ export function ContentMarketingPage() {
                 <h2 className="font-display mt-3 text-3xl font-extrabold text-white sm:text-4xl">
                   {active.heading}
                 </h2>
-                <p className="mt-5 text-base leading-relaxed text-[#98A6BD]">{active.body}</p>
+                <p className="mt-5 text-base leading-relaxed text-[#B2C0D4]">{active.body}</p>
               </div>
               <div className="mt-10 border-t border-white/10 pt-5 text-xs text-[#D9A52A]">
                 Primary deliverable: {active.output}

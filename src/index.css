@@ -20,10 +20,10 @@
   --color-sword-muted: #98A6BD;
   --color-sword-paper: #F6F8FC;
 
-  --font-display: "Sora", "Manrope", sans-serif;
-  --font-experimental: "Syne", "Sora", sans-serif;
-  --font-sans: "Manrope", sans-serif;
-  --font-mono: "Space Mono", monospace;
+  --font-display: "Plus Jakarta Sans", "Inter", sans-serif;
+  --font-experimental: "Plus Jakarta Sans", "Inter", sans-serif;
+  --font-sans: "Inter", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
 }
 
 @layer base {
@@ -51,26 +51,32 @@
     background-color: #05070D;
     color: #FFFFFF;
     overflow-x: clip;
-    font-feature-settings: "ss01" on, "cv01" on;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   h1, h2, h3, h4 {
     font-family: var(--font-display);
+    letter-spacing: -0.02em;
     text-wrap: balance;
   }
 }
 
 .font-experimental {
-  font-family: var(--font-experimental);
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
 }
 
 .font-display {
   font-family: var(--font-display);
+  letter-spacing: -0.015em;
 }
 
 .font-mono-tech {
   font-family: var(--font-mono);
-  letter-spacing: 0.14em;
+  letter-spacing: 0.08em;
+  font-weight: 500;
 }
 
 .tabular-nums {
@@ -207,6 +213,31 @@
 
 .animate-marquee:hover {
   animation-play-state: paused;
+}
+
+@keyframes marqueeScrollReverse {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+.animate-marquee-reverse {
+  display: flex;
+  width: max-content;
+  animation: marqueeScrollReverse 42s linear infinite;
+}
+
+.animate-marquee-reverse:hover {
+  animation-play-state: paused;
+}
+
+.sv-stroke-text {
+  color: rgba(255, 255, 255, 0.14);
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.45);
+}
+
+.sv-stroke-gold {
+  color: rgba(217, 165, 42, 0.12);
+  -webkit-text-stroke: 1px rgba(217, 165, 42, 0.65);
 }
 
 @keyframes swordGlowPulse {

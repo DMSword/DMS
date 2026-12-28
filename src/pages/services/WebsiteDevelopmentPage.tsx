@@ -41,7 +41,7 @@ export function WebsiteDevelopmentPage() {
           <h1 className="font-display mt-4 max-w-4xl text-[clamp(2.4rem,4.6vw,4.25rem)] leading-[1.04] font-extrabold text-white">
             Your digital presence deserves better.
           </h1>
-          <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#98A6BD] sm:text-lg">
+          <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#B2C0D4] sm:text-lg">
             Fast, accessible, SEO-ready websites engineered from structural blueprint to polished
             production experience.
           </p>
@@ -73,7 +73,7 @@ export function WebsiteDevelopmentPage() {
                 type="button"
                 onClick={() => setViewMode('blueprint')}
                 className={`cursor-pointer rounded-lg px-4 py-2 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
-                  viewMode === 'blueprint' ? 'bg-[#1266F1] text-white' : 'text-[#98A6BD] hover:text-white'
+                  viewMode === 'blueprint' ? 'bg-[#1266F1] text-white' : 'text-[#B2C0D4] hover:text-white'
                 }`}
               >
                 01. Wireframe Blueprint
@@ -82,7 +82,7 @@ export function WebsiteDevelopmentPage() {
                 type="button"
                 onClick={() => setViewMode('rendered')}
                 className={`cursor-pointer rounded-lg px-4 py-2 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
-                  viewMode === 'rendered' ? 'bg-[#D9A52A] text-[#05070D]' : 'text-[#98A6BD] hover:text-white'
+                  viewMode === 'rendered' ? 'bg-[#D9A52A] text-[#05070D]' : 'text-[#B2C0D4] hover:text-white'
                 }`}
               >
                 02. Polished Website
@@ -118,14 +118,14 @@ export function WebsiteDevelopmentPage() {
                     <div className="h-12 w-full border border-dashed border-[#32A9FF]/60 flex items-center px-3 font-mono text-[11px] text-[#32A9FF]">
                       H1 — Primary Value Proposition
                     </div>
-                    <div className="h-16 w-5/6 border border-dashed border-white/25 flex items-center px-3 font-mono text-[11px] text-[#98A6BD]">
+                    <div className="h-16 w-5/6 border border-dashed border-white/25 flex items-center px-3 font-mono text-[11px] text-[#B2C0D4]">
                       Supporting copy (65ch measure)
                     </div>
                     <div className="flex gap-3 pt-2">
                       <div className="h-10 w-36 border border-[#1266F1] bg-[#1266F1]/15 flex items-center justify-center font-mono text-[11px] text-[#32A9FF]">
                         Primary CTA
                       </div>
-                      <div className="h-10 w-32 border border-dashed border-white/25 flex items-center justify-center font-mono text-[11px] text-[#98A6BD]">
+                      <div className="h-10 w-32 border border-dashed border-white/25 flex items-center justify-center font-mono text-[11px] text-[#B2C0D4]">
                         Secondary Link
                       </div>
                     </div>
@@ -156,7 +156,7 @@ export function WebsiteDevelopmentPage() {
                 {viewMode === 'blueprint' ? (
                   <div className="aspect-[16/10] w-full border border-dashed border-[#1266F1]/60 bg-[#07152E]/40 flex flex-col items-center justify-center gap-2 font-mono text-xs text-[#32A9FF]">
                     <span>Media Container (16:10)</span>
-                    <span className="text-[#98A6BD]">Lazy-loaded · Zero CLS reserve</span>
+                    <span className="text-[#B2C0D4]">Lazy-loaded · Zero CLS reserve</span>
                   </div>
                 ) : (
                   <div className="overflow-hidden rounded-xl aspect-[16/10] bg-[#07152E]">

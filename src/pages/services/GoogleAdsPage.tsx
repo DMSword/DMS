@@ -66,7 +66,7 @@ export function GoogleAdsPage() {
           <h1 className="font-display mt-4 max-w-4xl text-[clamp(2.4rem,4.6vw,4.25rem)] leading-[1.04] font-extrabold text-white">
             Be visible when it matters most.
           </h1>
-          <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#98A6BD] sm:text-lg">
+          <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#B2C0D4] sm:text-lg">
             Precision search intelligence engineered to turn high-intent queries into relevant
             advertisements, focused landing experiences, and qualified enquiries.
           </p>
@@ -99,7 +99,7 @@ export function GoogleAdsPage() {
                   type="button"
                   onClick={() => setScenarioId(item.id)}
                   className={`cursor-pointer rounded-lg px-4 py-2 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
-                    item.id === scenarioId ? 'bg-[#D9A52A] text-[#05070D]' : 'text-[#98A6BD] hover:text-white'
+                    item.id === scenarioId ? 'bg-[#D9A52A] text-[#05070D]' : 'text-[#B2C0D4] hover:text-white'
                   }`}
                 >
                   {item.intent}
@@ -116,7 +116,7 @@ export function GoogleAdsPage() {
                 <Search className="h-4 w-4 text-[#D9A52A] shrink-0" aria-hidden="true" />
                 <span className="text-sm font-medium text-white truncate">{scenario.query}</span>
               </div>
-              <p className="mt-6 text-xs text-[#98A6BD]">Matched Format</p>
+              <p className="mt-6 text-xs text-[#B2C0D4]">Matched Format</p>
               <p className="font-display mt-1 text-lg font-bold text-white">{scenario.format}</p>
             </div>
 
@@ -155,7 +155,7 @@ export function GoogleAdsPage() {
               <div key={ch.title} className="border-t border-white/15 pt-5">
                 <span className="font-mono text-xs text-[#32A9FF]">0{idx + 1}</span>
                 <h3 className="font-display mt-2 text-xl font-bold text-white">{ch.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#98A6BD]">{ch.desc}</p>
+                <p className="mt-2 text-sm leading-relaxed text-[#B2C0D4]">{ch.desc}</p>
               </div>
             ))}
           </div>

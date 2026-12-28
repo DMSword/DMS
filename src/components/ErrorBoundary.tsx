@@ -32,7 +32,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
         <div className="flex min-h-screen flex-col items-center justify-center bg-[#05070D] px-6 text-center text-white">
           <p className="text-xs font-medium text-[#D9A52A]">Recovery Notice</p>
           <h1 className="font-display mt-3 text-3xl font-extrabold">Something went wrong</h1>
-          <p className="mt-3 max-w-md text-sm text-[#98A6BD]">
+          <p className="mt-3 max-w-md text-sm text-[#B2C0D4]">
             A temporary display error occurred. Reload the page to continue exploring The
             Swordverse.
           </p>

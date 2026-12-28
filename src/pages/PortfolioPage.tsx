@@ -40,9 +40,9 @@ export function PortfolioPage() {
             text="STRATEGIC BLUEPRINTS. HONEST METHODOLOGY."
             highlightWords={['HONEST', 'METHODOLOGY.']}
             highlightClassName="sv-energy-text"
-            className="font-experimental mt-4 max-w-4xl text-[clamp(2.4rem,5.4vw,4.9rem)] font-extrabold leading-[0.98] tracking-[-0.03em] text-white"
+            className="font-experimental mt-4 max-w-4xl text-[clamp(2.4rem,5.4vw,4.9rem)] font-extrabold leading-[0.98] tracking-[-0.02em] text-white"
           />
-          <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#98A6BD]">
+          <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#B2C0D4]">
             Every project below is clearly marked as an illustrative demonstration scenario showing
             our strategic structure, execution plans, and reporting models—never fabricated client
             claims.
@@ -59,7 +59,7 @@ export function PortfolioPage() {
                   className={`cursor-pointer border px-4 py-2 font-mono text-[11px] uppercase tracking-wider transition-colors ${
                     active
                       ? 'border-[#32A9FF] bg-[#1266F1] text-white'
-                      : 'border-white/15 text-[#98A6BD] hover:border-white/40 hover:text-white'
+                      : 'border-white/15 text-[#B2C0D4] hover:border-white/40 hover:text-white'
                   }`}
                 >
                   {cat}
@@ -82,6 +82,7 @@ export function PortfolioPage() {
                 <div className={`lg:col-span-7 ${reverse ? 'lg:order-2' : ''}`}>
                   <Link
                     to={`/portfolio/${study.slug}`}
+                    data-cursor="VIEW"
                     className="group relative block overflow-hidden border border-white/14 bg-[#05070D]"
                   >
                     <img
@@ -89,7 +90,7 @@ export function PortfolioPage() {
                       alt={study.title}
                       className="aspect-[16/10] w-full object-cover transition-transform duration-700 group-hover:scale-105"
                     />
-                    <span className="font-mono-tech absolute top-4 left-4 bg-[#05070D]/85 px-3 py-1.5 text-[10px] text-[#D9A52A] uppercase backdrop-blur-sm">
+                    <span className="font-mono-tech absolute top-4 left-4 bg-[#05070D]/85 px-3 py-1.5 text-[11px] text-[#D9A52A] uppercase backdrop-blur-sm">
                       {study.projectLabel} · Demo
                     </span>
                   </Link>
@@ -102,7 +103,7 @@ export function PortfolioPage() {
                   <h2 className="font-experimental mt-3 text-2xl font-bold leading-snug text-white sm:text-3xl">
                     {study.title}
                   </h2>
-                  <p className="mt-4 text-sm leading-relaxed text-[#98A6BD]">
+                  <p className="mt-4 text-sm leading-relaxed text-[#B2C0D4]">
                     {study.objective}
                   </p>
                   <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3 border-t border-white/10 pt-5">
@@ -111,7 +112,7 @@ export function PortfolioPage() {
                         <p className="font-mono text-xl font-bold tabular-nums text-white">
                           {m.value}
                         </p>
-                        <p className="text-[11px] text-[#98A6BD]">{m.label}</p>
+                        <p className="text-[11px] text-[#B2C0D4]">{m.label}</p>
                       </div>
                     ))}
                   </div>

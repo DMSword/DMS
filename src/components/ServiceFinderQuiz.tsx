@@ -194,7 +194,7 @@ export function ServiceFinderQuiz() {
                     <p className="font-display text-lg font-bold text-white transition-colors group-hover:text-[#32A9FF]">
                       {opt.label}
                     </p>
-                    <p className="mt-2 text-xs text-[#98A6BD]">{opt.hint}</p>
+                    <p className="mt-2 text-xs text-[#B2C0D4]">{opt.hint}</p>
                   </button>
                 ))}
               </div>
@@ -227,7 +227,7 @@ export function ServiceFinderQuiz() {
                       <h4 className="font-display mt-3 text-xl font-bold text-white group-hover:text-[#D9A52A]">
                         {svc.name}
                       </h4>
-                      <p className="mt-2 text-xs leading-relaxed text-[#98A6BD]">{svc.summary}</p>
+                      <p className="mt-2 text-xs leading-relaxed text-[#B2C0D4]">{svc.summary}</p>
                     </div>
                     <span className="mt-6 inline-flex items-center gap-1.5 font-mono text-[11px] text-white uppercase">
                       <span>{svc.worldName}</span>
@@ -238,7 +238,7 @@ export function ServiceFinderQuiz() {
               </div>
 
               <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-white/12 pt-6">
-                <p className="text-xs text-[#98A6BD]">
+                <p className="text-xs text-[#B2C0D4]">
                   Pre-fill Mission Control directly with these recommended disciplines.
                 </p>
                 <MagneticButton>

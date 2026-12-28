@@ -47,7 +47,7 @@ export function SeoPage() {
           <h1 className="font-display mt-4 max-w-4xl text-[clamp(2.4rem,4.6vw,4.25rem)] leading-[1.04] font-extrabold text-white">
             Make your brand impossible to ignore.
           </h1>
-          <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#98A6BD] sm:text-lg">
+          <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#B2C0D4] sm:text-lg">
             Technical precision, commercial keyword architecture, and enduring search authority
             structured to compound organic visibility over time.
           </p>
@@ -75,7 +75,7 @@ export function SeoPage() {
               <div key={step.num} className="rounded-xl border border-white/10 bg-[#05070D] p-6">
                 <p className="font-mono text-xs text-[#D9A52A]">{step.num}</p>
                 <h3 className="font-display mt-3 text-lg font-bold text-white">{step.title}</h3>
-                <p className="mt-2 text-xs leading-relaxed text-[#98A6BD]">{step.desc}</p>
+                <p className="mt-2 text-xs leading-relaxed text-[#B2C0D4]">{step.desc}</p>
               </div>
             ))}
           </div>
@@ -98,7 +98,7 @@ export function SeoPage() {
                   type="button"
                   onClick={() => setModuleKey(m.key)}
                   className={`cursor-pointer rounded-lg px-3.5 py-2 text-xs font-semibold whitespace-nowrap shrink-0 transition-colors ${
-                    m.key === moduleKey ? 'bg-[#1266F1] text-white' : 'text-[#98A6BD] hover:text-white'
+                    m.key === moduleKey ? 'bg-[#1266F1] text-white' : 'text-[#B2C0D4] hover:text-white'
                   }`}
                 >
                   {m.label}
@@ -126,7 +126,7 @@ export function SeoPage() {
               <h3 className="font-display mt-2 text-2xl font-bold text-white">
                 Indexed Visibility Curve (Modelled Index)
               </h3>
-              <p className="mt-2 text-xs text-[#98A6BD]">
+              <p className="mt-2 text-xs text-[#B2C0D4]">
                 Conceptual curve showing how technical fixes and content clusters compound over
                 time compared to static publishing.
               </p>
@@ -135,8 +135,8 @@ export function SeoPage() {
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={SAMPLE_CURVE}>
                   <CartesianGrid stroke="rgba(255,255,255,0.07)" vertical={false} />
-                  <XAxis dataKey="month" stroke="#98A6BD" fontSize={12} tickLine={false} />
-                  <YAxis stroke="#98A6BD" fontSize={12} tickLine={false} />
+                  <XAxis dataKey="month" stroke="#B2C0D4" fontSize={12} tickLine={false} />
+                  <YAxis stroke="#B2C0D4" fontSize={12} tickLine={false} />
                   <Tooltip
                     contentStyle={{
                       backgroundColor: '#05070D',

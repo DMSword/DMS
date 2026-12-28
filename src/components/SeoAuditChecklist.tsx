@@ -80,7 +80,7 @@ export function SeoAuditChecklist() {
             </h2>
           </div>
           <div className="border border-[#07152E]/15 bg-[#F6F8FC] px-6 py-4 text-left md:text-right">
-            <p className="font-mono-tech text-[10px] text-[#475569] uppercase">
+            <p className="font-mono-tech text-[11px] text-[#475569] uppercase">
               Self-reported readiness
             </p>
             <p className="font-mono mt-1 text-3xl font-bold tabular-nums text-[#1266F1]">

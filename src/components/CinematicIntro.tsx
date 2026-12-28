@@ -119,13 +119,13 @@ export function CinematicIntro({ onComplete }: { onComplete: () => void }) {
       <button
         type="button"
         onClick={handleEnter}
-        className="font-mono-tech absolute top-6 right-6 z-20 cursor-pointer border-b border-white/25 pb-1 text-[11px] text-[#98A6BD] uppercase transition-colors hover:border-[#D9A52A] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#32A9FF]"
+        className="font-mono-tech absolute top-6 right-6 z-20 cursor-pointer border-b border-white/25 pb-1 text-[11px] text-[#B2C0D4] uppercase transition-colors hover:border-[#D9A52A] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#32A9FF]"
       >
         Skip Intro
       </button>
 
       {/* Phase counter top-left */}
-      <div className="font-mono-tech absolute top-6 left-6 z-20 text-[11px] text-[#98A6BD]/80 uppercase">
+      <div className="font-mono-tech absolute top-6 left-6 z-20 text-[11px] text-[#B2C0D4]/80 uppercase">
         The Awakening · 2.0
       </div>
 

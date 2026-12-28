@@ -6,6 +6,7 @@ import { SERVICES, SITE_CONFIG } from '../data/siteData';
 import { PageMeta } from '../components/PageMeta';
 import { KineticText } from '../components/KineticText';
 import { ServiceFinderQuiz } from '../components/ServiceFinderQuiz';
+import { TiltFrame } from '../components/TiltFrame';
 
 export function ServicesPage() {
   const [activeIdx, setActiveIdx] = useState(0);
@@ -39,9 +40,9 @@ export function ServicesPage() {
             text="EVERY WEAPON BUILT FOR MEASURABLE GROWTH."
             highlightWords={['MEASURABLE', 'GROWTH.']}
             highlightClassName="sv-energy-text"
-            className="font-experimental mt-4 max-w-5xl text-[clamp(2.4rem,5.4vw,4.9rem)] font-extrabold leading-[0.98] tracking-[-0.03em] text-white"
+            className="font-experimental mt-4 max-w-5xl text-[clamp(2.4rem,5.4vw,4.9rem)] font-extrabold leading-[0.98] tracking-[-0.02em] text-white"
           />
-          <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#98A6BD]">
+          <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#B2C0D4]">
             Each discipline operates as its own dedicated environment inside The Swordverse—and
             plugs seamlessly into a unified acquisition and brand system.
           </p>
@@ -60,6 +61,7 @@ export function ServicesPage() {
                   <Link
                     key={svc.id}
                     to={svc.path}
+                    data-cursor="ENTER"
                     onMouseEnter={() => setActiveIdx(idx)}
                     onFocus={() => setActiveIdx(idx)}
                     className={`group flex items-center justify-between gap-4 border-b py-5 transition-all ${
@@ -71,7 +73,7 @@ export function ServicesPage() {
                     <div className="flex items-baseline gap-5 min-w-0">
                       <span
                         className={`font-mono text-xs tabular-nums ${
-                          isSelected ? 'text-[#D9A52A]' : 'text-[#98A6BD]'
+                          isSelected ? 'text-[#D9A52A]' : 'text-[#B2C0D4]'
                         }`}
                       >
                         {svc.index}
@@ -84,7 +86,7 @@ export function ServicesPage() {
                         >
                           {svc.name}
                         </h2>
-                        <p className="font-mono-tech mt-0.5 text-[10px] text-[#32A9FF] uppercase">
+                        <p className="font-mono-tech mt-0.5 text-[11px] text-[#32A9FF] uppercase">
                           {svc.worldName} · {svc.category}
                         </p>
                       </div>
@@ -102,7 +104,8 @@ export function ServicesPage() {
 
             {/* Sticky Editorial Spotlight */}
             <div className="lg:col-span-6 lg:sticky lg:top-24">
-              <div className="border border-white/14 bg-[#05070D]">
+              <TiltFrame maxTilt={4}>
+                <div className="border border-white/14 bg-[#05070D] shadow-[0_28px_72px_rgba(0,0,0,0.6)]">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={active.id}
@@ -127,13 +130,13 @@ export function ServicesPage() {
                       <h3 className="font-experimental text-2xl font-extrabold text-white sm:text-3xl">
                         {active.name}
                       </h3>
-                      <p className="mt-3 text-sm leading-relaxed text-[#98A6BD]">
+                      <p className="mt-3 text-sm leading-relaxed text-[#B2C0D4]">
                         {active.description}
                       </p>
 
                       <div className="mt-6 grid grid-cols-1 gap-6 border-t border-white/10 pt-6 sm:grid-cols-2">
                         <div>
-                          <p className="font-mono-tech text-[10px] text-[#32A9FF] uppercase">
+                          <p className="font-mono-tech text-[11px] text-[#32A9FF] uppercase">
                             Key Deliverables
                           </p>
                           <ul className="mt-3 space-y-2 text-xs text-white/85">
@@ -143,10 +146,10 @@ export function ServicesPage() {
                           </ul>
                         </div>
                         <div>
-                          <p className="font-mono-tech text-[10px] text-[#D9A52A] uppercase">
+                          <p className="font-mono-tech text-[11px] text-[#D9A52A] uppercase">
                             Process Flow
                           </p>
-                          <div className="mt-3 flex flex-wrap gap-2 text-xs font-mono text-[#98A6BD]">
+                          <div className="mt-3 flex flex-wrap gap-2 text-xs font-mono text-[#B2C0D4]">
                             {active.processSteps.map((step, i) => (
                               <span key={step}>
                                 {step}
@@ -167,7 +170,8 @@ export function ServicesPage() {
                     </div>
                   </motion.div>
                 </AnimatePresence>
-              </div>
+                </div>
+              </TiltFrame>
             </div>
           </div>
         </div>

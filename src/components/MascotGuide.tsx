@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ArrowRight, MessageSquare, X } from 'lucide-react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { ArrowRight, X } from 'lucide-react';
 import { OfficialMascot } from './OfficialMascot';
 
 interface GuideTip {
+  code: string;
   title: string;
   tip: string;
   ctaLabel: string;
@@ -12,50 +14,58 @@ interface GuideTip {
 
 const GUIDE_BY_PATH: Record<string, GuideTip> = {
   '/': {
+    code: 'COORD 01',
     title: 'Welcome to The Swordverse',
-    tip: 'Not sure which channel fits first? Take our 3-click Service Finder Quiz below.',
+    tip: 'Scroll smoothly through all nine scenes—or jump straight to the 3-click Service Finder Quiz.',
     ctaLabel: 'Open Service Finder',
     ctaTo: '/#service-finder',
   },
   '/services': {
-    title: 'Guide · The Arsenal',
-    tip: 'Filter by Acquisition, Organic, Creative, or Engineering—or let the quiz recommend your top 3.',
+    code: 'COORD 02',
+    title: 'The Arsenal',
+    tip: 'Hover any capability row to preview its environment, or let the quiz match your top 3 worlds.',
     ctaLabel: 'Start Finder Quiz',
     ctaTo: '/services#service-finder',
   },
   '/services/performance-marketing': {
-    title: 'Guide · The War Room',
-    tip: 'Plug your monthly budget and CPC into the ROAS calculator to model unit economics before launching.',
-    ctaLabel: 'Open ROAS Calculator',
+    code: 'COORD 03',
+    title: 'The War Room',
+    tip: 'Plug your monthly budget and CPC into the ROAS simulator to model unit economics first.',
+    ctaLabel: 'Open ROAS Simulator',
     ctaTo: '/services/performance-marketing#roas-calculator',
   },
   '/services/seo': {
-    title: 'Guide · The Discovery Lab',
-    tip: 'Run the 12-item SEO Readiness Self-Audit to surface your highest-leverage fixes in under a minute.',
+    code: 'COORD 04',
+    title: 'The Discovery Lab',
+    tip: 'Run the 12-item SEO Readiness Self-Audit to surface your highest-leverage fixes in 60 seconds.',
     ctaLabel: 'Run SEO Self-Audit',
     ctaTo: '/services/seo#seo-audit',
   },
   '/services/website-development': {
-    title: 'Guide · Digital Architecture',
+    code: 'COORD 05',
+    title: 'Digital Architecture',
     tip: 'Toggle between Wireframe Blueprint and Polished Website to see how structure drives conversion.',
     ctaLabel: 'Plan Your Website',
     ctaTo: '/contact',
   },
   '/services/branding': {
-    title: 'Guide · Identity Forge',
+    code: 'COORD 06',
+    title: 'Identity Forge',
     tip: 'Step through Concept, Construction, Color System, and Guidelines to inspect how a seal scales.',
     ctaLabel: 'Discuss Branding',
     ctaTo: '/contact',
   },
   '/portfolio': {
-    title: 'Guide · Hall of Victories',
+    code: 'COORD 07',
+    title: 'Hall of Victories',
     tip: 'Every blueprint opens into a detailed Mission Report with sample charts and strategic learnings.',
     ctaLabel: 'Start a Project',
     ctaTo: '/contact',
   },
   '/contact': {
-    title: 'Guide · Mission Control',
-    tip: 'Inquiries save securely to our database so our team can review and respond in the Admin Inbox.',
+    code: 'COORD 08',
+    title: 'Mission Control',
+    tip: 'Briefs save securely to our database so our strategists can review and respond promptly.',
     ctaLabel: 'Explore Services First',
     ctaTo: '/services',
   },
@@ -67,7 +77,6 @@ export function MascotGuide() {
 
   const guide = GUIDE_BY_PATH[pathname];
 
-  // Close drawer gracefully on route change so it never obscures fresh page intros
   useEffect(() => {
     setOpen(false);
   }, [pathname]);
@@ -87,59 +96,75 @@ export function MascotGuide() {
   };
 
   return (
-    <div className="fixed bottom-4 right-4 z-30 flex flex-col items-end">
-      {open && (
-        <div
-          role="region"
-          aria-label="Mascot guide tip"
-          className="mb-3 w-[min(300px,calc(100vw-2rem))] rounded-2xl border border-white/15 bg-[#07152E] p-4 shadow-2xl"
-        >
-          <div className="flex items-start justify-between gap-3">
-            <p className="text-xs font-semibold text-[#D9A52A]">{guide.title}</p>
-            <button
-              type="button"
-              onClick={() => setOpen(false)}
-              aria-label="Close mascot guide"
-              className="cursor-pointer rounded-md p-0.5 text-[#98A6BD] hover:text-white"
-            >
-              <X className="h-4 w-4" />
-            </button>
-          </div>
-          <p className="mt-2 text-xs leading-relaxed text-[#E2E8F0]">{guide.tip}</p>
-          <div className="mt-3.5">
-            {isHashLink ? (
+    <div className="fixed bottom-5 right-5 z-30 flex flex-col items-end">
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial={{ opacity: 0, y: 12, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 8, scale: 0.97 }}
+            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+            role="region"
+            aria-label="Mascot guide tip"
+            className="mb-3 w-[min(320px,calc(100vw-2.5rem))] border border-[#32A9FF]/35 bg-[#05070D]/95 p-5 shadow-[0_24px_60px_rgba(0,0,0,0.65)] backdrop-blur-xl"
+          >
+            <div className="mb-3 h-[1px] w-full bg-gradient-to-r from-[#32A9FF] via-[#D9A52A] to-transparent" />
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <p className="font-mono text-[11px] tracking-[0.16em] text-[#32A9FF] uppercase">
+                  {guide.code}
+                </p>
+                <p className="font-display mt-1 text-sm font-bold text-[#D9A52A]">
+                  {guide.title}
+                </p>
+              </div>
               <button
                 type="button"
-                onClick={handleAction}
-                className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-semibold text-[#32A9FF] hover:text-white"
-              >
-                <span>{guide.ctaLabel}</span>
-                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </button>
-            ) : (
-              <Link
-                to={guide.ctaTo}
                 onClick={() => setOpen(false)}
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#32A9FF] hover:text-white"
+                aria-label="Close mascot guide"
+                className="cursor-pointer p-1 text-[#B2C0D4] transition-colors hover:text-white"
               >
-                <span>{guide.ctaLabel}</span>
-                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </Link>
-            )}
-          </div>
-        </div>
-      )}
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+            <p className="mt-2.5 text-xs leading-relaxed text-white/85">{guide.tip}</p>
+            <div className="mt-4 border-t border-white/10 pt-3">
+              {isHashLink ? (
+                <button
+                  type="button"
+                  onClick={handleAction}
+                  className="font-mono-tech inline-flex cursor-pointer items-center gap-2 text-[11px] text-white uppercase transition-colors hover:text-[#D9A52A]"
+                >
+                  <span>{guide.ctaLabel}</span>
+                  <ArrowRight className="h-3.5 w-3.5 text-[#32A9FF]" aria-hidden="true" />
+                </button>
+              ) : (
+                <Link
+                  to={guide.ctaTo}
+                  onClick={() => setOpen(false)}
+                  className="font-mono-tech inline-flex items-center gap-2 text-[11px] text-white uppercase transition-colors hover:text-[#D9A52A]"
+                >
+                  <span>{guide.ctaLabel}</span>
+                  <ArrowRight className="h-3.5 w-3.5 text-[#32A9FF]" aria-hidden="true" />
+                </Link>
+              )}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-label={open ? 'Hide mascot guide tip' : 'Show mascot guide tip'}
-        className="flex h-12 cursor-pointer items-center gap-2 rounded-full border border-[#D9A52A]/50 bg-[#05070D]/95 pl-1.5 pr-3.5 text-xs font-semibold text-white shadow-xl transition-colors hover:border-[#D9A52A]"
+        data-cursor="GUIDE"
+        className="blade-sweep group flex h-12 cursor-pointer items-center gap-2.5 border border-[#D9A52A]/55 bg-[#05070D]/92 pl-2 pr-4 text-xs font-semibold text-white shadow-[0_14px_34px_rgba(0,0,0,0.6)] backdrop-blur-md transition-colors hover:border-[#32A9FF]"
       >
         <OfficialMascot variant="navMark" className="h-8 w-8" alt="" />
-        <span className="hidden sm:inline whitespace-nowrap">Guide</span>
-        <MessageSquare className="h-3.5 w-3.5 text-[#D9A52A] sm:hidden" aria-hidden="true" />
+        <span className="font-mono-tech text-[11px] tracking-[0.16em] text-white uppercase group-hover:text-[#D9A52A]">
+          Guide
+        </span>
       </button>
     </div>
   );

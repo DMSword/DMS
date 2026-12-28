@@ -57,7 +57,7 @@ export function Layout({ children }: LayoutProps) {
     `whitespace-nowrap shrink-0 text-[13px] font-medium tracking-[0.04em] transition-colors border-b pb-0.5 ${
       isActive
         ? 'border-[#D9A52A] text-white'
-        : 'border-transparent text-[#98A6BD] hover:text-white hover:border-[#32A9FF]/70'
+        : 'border-transparent text-[#B2C0D4] hover:text-white hover:border-[#32A9FF]/70'
     }`;
 
   return (
@@ -109,7 +109,7 @@ export function Layout({ children }: LayoutProps) {
                 className={`inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap shrink-0 text-[13px] font-medium tracking-[0.04em] border-b pb-0.5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#32A9FF] ${
                   pathname.startsWith('/services') || megaOpen
                     ? 'border-[#D9A52A] text-white'
-                    : 'border-transparent text-[#98A6BD] hover:text-white'
+                    : 'border-transparent text-[#B2C0D4] hover:text-white'
                 }`}
               >
                 <span>The Arsenal</span>
@@ -168,7 +168,7 @@ export function Layout({ children }: LayoutProps) {
                                 }`}
                               >
                                 <div className="flex items-baseline gap-4 min-w-0">
-                                  <span className="font-mono text-xs text-[#98A6BD] tabular-nums">
+                                  <span className="font-mono text-xs text-[#B2C0D4] tabular-nums">
                                     {service.index}
                                   </span>
                                   <span
@@ -181,7 +181,7 @@ export function Layout({ children }: LayoutProps) {
                                     {service.name}
                                   </span>
                                 </div>
-                                <span className="font-mono text-[10px] text-[#D9A52A]/85 uppercase shrink-0 ml-3">
+                                <span className="font-mono text-[11px] text-[#D9A52A]/85 uppercase shrink-0 ml-3">
                                   {service.category}
                                 </span>
                               </Link>
@@ -207,11 +207,11 @@ export function Layout({ children }: LayoutProps) {
                                 className="h-full w-full object-cover opacity-85 transition-transform duration-500"
                               />
                               <div className="absolute inset-0 bg-gradient-to-t from-[#05070D]/80 via-transparent to-transparent" />
-                              <span className="font-mono-tech absolute bottom-3 left-3 text-[10px] text-[#D9A52A] uppercase">
+                              <span className="font-mono-tech absolute bottom-3 left-3 text-[11px] text-[#D9A52A] uppercase">
                                 {activeService.worldName}
                               </span>
                             </div>
-                            <p className="mt-4 text-sm leading-relaxed text-[#98A6BD]">
+                            <p className="mt-4 text-sm leading-relaxed text-[#B2C0D4]">
                               {activeService.summary}
                             </p>
                           </div>
@@ -245,6 +245,7 @@ export function Layout({ children }: LayoutProps) {
             <MagneticButton strength={0.22} className="hidden sm:inline-flex">
               <Link
                 to="/contact"
+                data-cursor="LAUNCH"
                 className="blade-sweep inline-flex items-center justify-center border border-[#32A9FF]/60 bg-[#1266F1] px-5 py-2.5 text-[11px] font-semibold tracking-[0.14em] text-white uppercase whitespace-nowrap shrink-0 transition-colors hover:bg-[#0f58d4] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D9A52A]"
               >
                 Start a Project
@@ -304,7 +305,7 @@ export function Layout({ children }: LayoutProps) {
                   <Link
                     key={service.id}
                     to={service.path}
-                    className="border-b border-white/8 py-2.5 text-sm text-[#98A6BD] hover:text-white flex items-center justify-between"
+                    className="border-b border-white/8 py-2.5 text-sm text-[#B2C0D4] hover:text-white flex items-center justify-between"
                   >
                     <span>{service.name}</span>
                     <span className="font-mono text-[11px] text-[#32A9FF]">{service.index}</span>
@@ -343,7 +344,7 @@ export function Layout({ children }: LayoutProps) {
                 CUT THROUGH THE NOISE.{' '}
                 <span className="sv-energy-text">CREATE THE GROWTH.</span>
               </h2>
-              <p className="mt-5 max-w-xl text-sm leading-relaxed text-[#98A6BD] sm:text-base">
+              <p className="mt-5 max-w-xl text-sm leading-relaxed text-[#B2C0D4] sm:text-base">
                 Strategy, creative direction, and performance marketing working together as one
                 disciplined growth system.
               </p>
@@ -351,6 +352,7 @@ export function Layout({ children }: LayoutProps) {
                 <MagneticButton strength={0.2}>
                   <Link
                     to="/contact"
+                    data-cursor="LAUNCH"
                     className="blade-sweep inline-flex items-center gap-3 border border-[#32A9FF]/60 bg-[#1266F1] px-8 py-3.5 text-xs font-semibold tracking-[0.14em] text-white uppercase transition-colors hover:bg-[#0f58d4]"
                   >
                     <span>Start a Project</span>
@@ -385,7 +387,7 @@ export function Layout({ children }: LayoutProps) {
           <div className="mt-14 grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
             <div>
               <OfficialMascot variant="fullLogo" className="h-14 w-auto max-w-[230px]" />
-              <p className="mt-4 text-sm leading-relaxed text-[#98A6BD]">
+              <p className="mt-4 text-sm leading-relaxed text-[#B2C0D4]">
                 A creative and performance-driven digital marketing studio built to help ambitious
                 brands stand apart and scale with clarity.
               </p>
@@ -393,7 +395,7 @@ export function Layout({ children }: LayoutProps) {
 
             <div>
               <h3 className="font-mono-tech text-[11px] text-white uppercase">Navigation</h3>
-              <ul className="mt-4 space-y-2.5 text-sm text-[#98A6BD]">
+              <ul className="mt-4 space-y-2.5 text-sm text-[#B2C0D4]">
                 <li><Link to="/" className="hover:text-white transition-colors">Home</Link></li>
                 <li><Link to="/about" className="hover:text-white transition-colors">The Origin</Link></li>
                 <li><Link to="/services" className="hover:text-white transition-colors">The Arsenal</Link></li>
@@ -405,7 +407,7 @@ export function Layout({ children }: LayoutProps) {
 
             <div>
               <h3 className="font-mono-tech text-[11px] text-white uppercase">Capabilities</h3>
-              <ul className="mt-4 space-y-2.5 text-sm text-[#98A6BD]">
+              <ul className="mt-4 space-y-2.5 text-sm text-[#B2C0D4]">
                 {SERVICES.map((service) => (
                   <li key={service.id}>
                     <Link to={service.path} className="hover:text-white transition-colors">
@@ -418,24 +420,24 @@ export function Layout({ children }: LayoutProps) {
 
             <div>
               <h3 className="font-mono-tech text-[11px] text-white uppercase">Mission Control</h3>
-              <ul className="mt-4 space-y-2.5 text-sm text-[#98A6BD]">
+              <ul className="mt-4 space-y-2.5 text-sm text-[#B2C0D4]">
                 <li>{SITE_CONFIG.contactEmail}</li>
                 <li>{SITE_CONFIG.contactPhone}</li>
                 <li>{SITE_CONFIG.contactAddress}</li>
               </ul>
-              <p className="font-mono-tech mt-6 text-[10px] text-[#D9A52A] uppercase">
+              <p className="font-mono-tech mt-6 text-[11px] text-[#D9A52A] uppercase">
                 Social Channels
               </p>
-              <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-[#98A6BD]">
+              <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-[#B2C0D4]">
                 {SITE_CONFIG.socialLinks.map((link) => (
                   <span key={link.label}>{link.label}</span>
                 ))}
               </div>
-              <p className="mt-1.5 text-[11px] text-[#98A6BD]/65">[OFFICIAL SOCIAL LINKS]</p>
+              <p className="mt-1.5 text-[11px] text-[#B2C0D4]/65">[OFFICIAL SOCIAL LINKS]</p>
             </div>
           </div>
 
-          <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-6 text-xs text-[#98A6BD] sm:flex-row sm:items-center">
+          <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-6 text-xs text-[#B2C0D4] sm:flex-row sm:items-center">
             <p>© {new Date().getFullYear()} {SITE_CONFIG.brandName}. All rights reserved.</p>
             <div className="flex flex-wrap items-center gap-6">
               <Link to="/privacy-policy" className="hover:text-white transition-colors">

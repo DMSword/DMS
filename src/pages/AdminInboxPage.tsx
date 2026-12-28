@@ -51,7 +51,7 @@ const STATUS_STYLES: Record<InquiryStatus, string> = {
   new: 'text-[#32A9FF]',
   reviewing: 'text-[#D9A52A]',
   replied: 'text-emerald-300',
-  archived: 'text-[#98A6BD]',
+  archived: 'text-[#B2C0D4]',
 };
 
 function formatDate(ts?: Timestamp | null): string {
@@ -334,7 +334,7 @@ export function AdminInboxPage() {
               </h1>
             </div>
             {user && (
-              <div className="flex items-center gap-4 text-xs text-[#98A6BD]">
+              <div className="flex items-center gap-4 text-xs text-[#B2C0D4]">
                 <span className="truncate max-w-[200px]">{user.email}</span>
                 <button
                   type="button"
@@ -349,11 +349,11 @@ export function AdminInboxPage() {
           </div>
 
           {!authReady ? (
-            <div className="py-20 text-center text-sm text-[#98A6BD]">Checking access…</div>
+            <div className="py-20 text-center text-sm text-[#B2C0D4]">Checking access…</div>
           ) : !user ? (
             <div className="mx-auto mt-16 max-w-md rounded-2xl border border-white/10 bg-[#07152E]/70 p-8 text-center">
               <h2 className="font-display text-2xl font-bold text-white">Administrator Sign-In</h2>
-              <p className="mt-3 text-sm leading-relaxed text-[#98A6BD]">
+              <p className="mt-3 text-sm leading-relaxed text-[#B2C0D4]">
                 Sign in with your verified Google admin account to view and manage submitted
                 project inquiries.
               </p>
@@ -369,7 +369,7 @@ export function AdminInboxPage() {
           ) : !isAuthorized ? (
             <div className="mx-auto mt-16 max-w-lg rounded-2xl border border-red-400/30 bg-[#07152E]/70 p-8 text-center">
               <h2 className="font-display text-2xl font-bold text-white">Access Restricted</h2>
-              <p className="mt-3 text-sm leading-relaxed text-[#98A6BD]">
+              <p className="mt-3 text-sm leading-relaxed text-[#B2C0D4]">
                 The signed-in account ({user.email}) is not authorized as an administrator for this
                 inbox. Switch accounts or add this UID to the <code className="font-mono text-[#32A9FF]">admins</code> roster in Firestore.
               </p>
@@ -392,7 +392,7 @@ export function AdminInboxPage() {
                       type="button"
                       onClick={() => setStatusFilter(st)}
                       className={`cursor-pointer rounded-lg px-3.5 py-2 text-xs font-semibold capitalize whitespace-nowrap shrink-0 transition-colors ${
-                        statusFilter === st ? 'bg-[#1266F1] text-white' : 'text-[#98A6BD] hover:text-white'
+                        statusFilter === st ? 'bg-[#1266F1] text-white' : 'text-[#B2C0D4] hover:text-white'
                       }`}
                     >
                       {st}
@@ -402,13 +402,13 @@ export function AdminInboxPage() {
 
                 <div className="flex flex-wrap items-center gap-3">
                   <div className="relative">
-                    <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#98A6BD]" />
+                    <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#B2C0D4]" />
                     <input
                       type="search"
                       value={searchTerm}
                       onChange={(e) => setSearchTerm(e.target.value)}
                       placeholder="Search name, email, service…"
-                      className="rounded-xl border border-white/15 bg-[#07152E] pl-9 pr-4 py-2 text-xs text-white placeholder:text-[#98A6BD]/60 focus:outline-none focus:ring-2 focus:ring-[#1266F1]"
+                      className="rounded-xl border border-white/15 bg-[#07152E] pl-9 pr-4 py-2 text-xs text-white placeholder:text-[#B2C0D4]/60 focus:outline-none focus:ring-2 focus:ring-[#1266F1]"
                     />
                   </div>
                   <button
@@ -441,11 +441,11 @@ export function AdminInboxPage() {
                 {/* List column */}
                 <div className="space-y-3 lg:col-span-5">
                   {loading && inquiries.length === 0 ? (
-                    <div className="rounded-2xl border border-white/10 bg-[#07152E]/50 p-10 text-center text-sm text-[#98A6BD]">
+                    <div className="rounded-2xl border border-white/10 bg-[#07152E]/50 p-10 text-center text-sm text-[#B2C0D4]">
                       Loading inquiries…
                     </div>
                   ) : filtered.length === 0 ? (
-                    <div className="rounded-2xl border border-white/10 bg-[#07152E]/50 p-10 text-center text-sm text-[#98A6BD]">
+                    <div className="rounded-2xl border border-white/10 bg-[#07152E]/50 p-10 text-center text-sm text-[#B2C0D4]">
                       No inquiries match this filter yet.
                     </div>
                   ) : (
@@ -466,12 +466,12 @@ export function AdminInboxPage() {
                             <span className={`font-semibold capitalize ${STATUS_STYLES[row.status]}`}>
                               {row.status}
                             </span>
-                            <span className="text-[#98A6BD]">{formatDate(row.createdAt)}</span>
+                            <span className="text-[#B2C0D4]">{formatDate(row.createdAt)}</span>
                           </div>
                           <p className="font-display mt-1.5 text-lg font-bold text-white truncate">
                             {row.fullName}
                           </p>
-                          <p className="text-xs text-[#98A6BD] truncate">
+                          <p className="text-xs text-[#B2C0D4] truncate">
                             {row.companyName ? `${row.companyName} · ` : ''}
                             {row.email}
                           </p>
@@ -490,7 +490,7 @@ export function AdminInboxPage() {
                     <div className="rounded-2xl border border-white/10 bg-[#07152E]/75 p-7 sm:p-8 space-y-6">
                       <div className="flex flex-wrap items-start justify-between gap-4 border-b border-white/10 pb-5">
                         <div>
-                          <p className="text-xs text-[#98A6BD]">
+                          <p className="text-xs text-[#B2C0D4]">
                             Source: {selected.source} · {formatDate(selected.createdAt)}
                           </p>
                           <h2 className="font-display mt-1 text-2xl font-extrabold text-white">
@@ -520,7 +520,7 @@ export function AdminInboxPage() {
                           <button
                             type="button"
                             onClick={() => setConfirmDeleteId(selected.id)}
-                            className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-white/15 px-3 py-1.5 text-xs text-[#98A6BD] hover:border-red-400/50 hover:text-red-300"
+                            className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-white/15 px-3 py-1.5 text-xs text-[#B2C0D4] hover:border-red-400/50 hover:text-red-300"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
                             <span>Delete</span>
@@ -530,19 +530,19 @@ export function AdminInboxPage() {
 
                       <dl className="grid grid-cols-1 gap-4 text-sm sm:grid-cols-2">
                         <div>
-                          <dt className="text-xs text-[#98A6BD]">Company</dt>
+                          <dt className="text-xs text-[#B2C0D4]">Company</dt>
                           <dd className="mt-1 text-white">{selected.companyName || '—'}</dd>
                         </div>
                         <div>
-                          <dt className="text-xs text-[#98A6BD]">Phone</dt>
+                          <dt className="text-xs text-[#B2C0D4]">Phone</dt>
                           <dd className="mt-1 text-white">{selected.phone || '—'}</dd>
                         </div>
                         <div>
-                          <dt className="text-xs text-[#98A6BD]">Website</dt>
+                          <dt className="text-xs text-[#B2C0D4]">Website</dt>
                           <dd className="mt-1 text-white break-all">{selected.websiteUrl || '—'}</dd>
                         </div>
                         <div>
-                          <dt className="text-xs text-[#98A6BD]">Industry / Budget</dt>
+                          <dt className="text-xs text-[#B2C0D4]">Industry / Budget</dt>
                           <dd className="mt-1 text-white">
                             {selected.industry || '—'} · {selected.budget || '—'}
                           </dd>
@@ -591,7 +591,7 @@ export function AdminInboxPage() {
                               value={draftNotes}
                               onChange={(e) => setDraftNotes(e.target.value)}
                               placeholder="Log discovery call dates, next actions, or proposal status…"
-                              className="mt-2 w-full rounded-xl border border-white/15 bg-[#05070D] px-3.5 py-2.5 text-xs text-white placeholder:text-[#98A6BD]/60 focus:outline-none focus:ring-2 focus:ring-[#1266F1]"
+                              className="mt-2 w-full rounded-xl border border-white/15 bg-[#05070D] px-3.5 py-2.5 text-xs text-white placeholder:text-[#B2C0D4]/60 focus:outline-none focus:ring-2 focus:ring-[#1266F1]"
                             />
                           </div>
                         </div>
@@ -610,7 +610,7 @@ export function AdminInboxPage() {
                       </div>
                     </div>
                   ) : (
-                    <div className="rounded-2xl border border-white/10 bg-[#07152E]/40 p-12 text-center text-sm text-[#98A6BD]">
+                    <div className="rounded-2xl border border-white/10 bg-[#07152E]/40 p-12 text-center text-sm text-[#B2C0D4]">
                       Select an inquiry to inspect full details and manage follow-up notes.
                     </div>
                   )}

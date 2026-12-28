@@ -53,7 +53,7 @@ export function CaseStudyPage() {
             text={project.title}
             className="font-experimental mt-4 max-w-5xl text-[clamp(2rem,4.4vw,4rem)] leading-[1.04] font-extrabold text-white"
           />
-          <p className="mt-5 font-mono text-xs text-[#98A6BD]">
+          <p className="mt-5 font-mono text-xs text-[#B2C0D4]">
             {project.industry} · {project.services.join(' · ')}
           </p>
         </div>
@@ -81,12 +81,12 @@ export function CaseStudyPage() {
           <aside className="space-y-6 lg:col-span-4">
             <div className="border border-white/14 bg-[#05070D] p-7">
               <p className="font-mono-tech text-[11px] text-[#D9A52A] uppercase">Notice</p>
-              <p className="mt-2 text-xs leading-relaxed text-[#98A6BD]">{project.resultsNote}</p>
+              <p className="mt-2 text-xs leading-relaxed text-[#B2C0D4]">{project.resultsNote}</p>
 
               <div className="mt-6 space-y-5 border-t border-white/10 pt-5">
                 {project.sampleMetrics.map((m) => (
                   <div key={m.label}>
-                    <p className="font-mono-tech text-[10px] text-[#98A6BD] uppercase">{m.label}</p>
+                    <p className="font-mono-tech text-[11px] text-[#B2C0D4] uppercase">{m.label}</p>
                     <p className="font-mono mt-1 text-3xl font-bold tabular-nums text-white">
                       {m.value}
                     </p>
@@ -124,8 +124,8 @@ export function CaseStudyPage() {
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={project.chartData}>
                   <CartesianGrid stroke="rgba(255,255,255,0.06)" vertical={false} />
-                  <XAxis dataKey="period" stroke="#98A6BD" fontSize={12} tickLine={false} />
-                  <YAxis stroke="#98A6BD" fontSize={12} tickLine={false} />
+                  <XAxis dataKey="period" stroke="#B2C0D4" fontSize={12} tickLine={false} />
+                  <YAxis stroke="#B2C0D4" fontSize={12} tickLine={false} />
                   <Tooltip
                     contentStyle={{
                       backgroundColor: '#05070D',
@@ -148,7 +148,7 @@ export function CaseStudyPage() {
                 <p className="font-mono-tech text-[11px] text-[#D9A52A] uppercase">
                   Key Learning 0{idx + 1}
                 </p>
-                <p className="mt-3 text-sm leading-relaxed text-[#98A6BD]">{l}</p>
+                <p className="mt-3 text-sm leading-relaxed text-[#B2C0D4]">{l}</p>
               </div>
             ))}
           </div>
@@ -168,7 +168,7 @@ export function CaseStudyPage() {
                 to={`/portfolio/${r.slug}`}
                 className="group bg-[#05070D] p-8 transition-colors hover:bg-[#07152E]"
               >
-                <p className="font-mono-tech text-[10px] text-[#32A9FF] uppercase">
+                <p className="font-mono-tech text-[11px] text-[#32A9FF] uppercase">
                   {r.projectLabel} · {r.category}
                 </p>
                 <h3 className="font-display mt-3 text-xl font-bold text-white group-hover:text-[#32A9FF]">

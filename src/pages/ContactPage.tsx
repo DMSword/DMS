@@ -137,7 +137,7 @@ export function ContactPage() {
   };
 
   const inputClass = (field: string) =>
-    `mt-2 w-full border-b bg-transparent px-0 py-3 text-sm text-white placeholder:text-[#98A6BD]/55 focus:outline-none focus:border-[#32A9FF] transition-colors ${
+    `mt-2 w-full border-b bg-transparent px-0 py-3 text-sm text-white placeholder:text-[#B2C0D4]/55 focus:outline-none focus:border-[#32A9FF] transition-colors ${
       errors[field] ? 'border-red-400' : 'border-white/20'
     }`;
 
@@ -162,9 +162,9 @@ export function ContactPage() {
             text="INITIATE YOUR NEXT GROWTH MISSION."
             highlightWords={['GROWTH', 'MISSION.']}
             highlightClassName="sv-energy-text"
-            className="font-experimental mt-4 max-w-4xl text-[clamp(2.4rem,5.4vw,4.9rem)] font-extrabold leading-[0.98] tracking-[-0.03em] text-white"
+            className="font-experimental mt-4 max-w-4xl text-[clamp(2.4rem,5.4vw,4.9rem)] font-extrabold leading-[0.98] tracking-[-0.02em] text-white"
           />
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#98A6BD]">
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#B2C0D4]">
             Share your objectives, target channels, and launch horizon. Briefs save securely and
             route directly into the Digital Marketing Sword admin inbox.
           </p>
@@ -189,7 +189,7 @@ export function ContactPage() {
                 <p className="font-mono mt-2 text-xs text-[#32A9FF]">
                   Reference ID: {referenceId}
                 </p>
-                <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#98A6BD]">
+                <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#B2C0D4]">
                   Your brief has been securely recorded in our database for strategist review. Keep
                   your reference ID handy for follow-up.
                 </p>
@@ -212,7 +212,7 @@ export function ContactPage() {
               >
                 <div className="grid grid-cols-1 gap-8 sm:grid-cols-2">
                   <div>
-                    <label htmlFor="fullName" className="font-mono-tech text-[10px] text-[#98A6BD] uppercase">
+                    <label htmlFor="fullName" className="font-mono-tech text-[11px] text-[#B2C0D4] uppercase">
                       Full Name *
                     </label>
                     <input
@@ -229,7 +229,7 @@ export function ContactPage() {
                     )}
                   </div>
                   <div>
-                    <label htmlFor="companyName" className="font-mono-tech text-[10px] text-[#98A6BD] uppercase">
+                    <label htmlFor="companyName" className="font-mono-tech text-[11px] text-[#B2C0D4] uppercase">
                       Company Name
                     </label>
                     <input
@@ -246,7 +246,7 @@ export function ContactPage() {
 
                 <div className="grid grid-cols-1 gap-8 sm:grid-cols-2">
                   <div>
-                    <label htmlFor="email" className="font-mono-tech text-[10px] text-[#98A6BD] uppercase">
+                    <label htmlFor="email" className="font-mono-tech text-[11px] text-[#B2C0D4] uppercase">
                       Work Email *
                     </label>
                     <input
@@ -263,7 +263,7 @@ export function ContactPage() {
                     )}
                   </div>
                   <div>
-                    <label htmlFor="phone" className="font-mono-tech text-[10px] text-[#98A6BD] uppercase">
+                    <label htmlFor="phone" className="font-mono-tech text-[11px] text-[#B2C0D4] uppercase">
                       Phone Number
                     </label>
                     <input
@@ -280,7 +280,7 @@ export function ContactPage() {
 
                 <div className="grid grid-cols-1 gap-8 sm:grid-cols-2">
                   <div>
-                    <label htmlFor="websiteUrl" className="font-mono-tech text-[10px] text-[#98A6BD] uppercase">
+                    <label htmlFor="websiteUrl" className="font-mono-tech text-[11px] text-[#B2C0D4] uppercase">
                       Website URL
                     </label>
                     <input
@@ -294,7 +294,7 @@ export function ContactPage() {
                     />
                   </div>
                   <div>
-                    <label htmlFor="industry" className="font-mono-tech text-[10px] text-[#98A6BD] uppercase">
+                    <label htmlFor="industry" className="font-mono-tech text-[11px] text-[#B2C0D4] uppercase">
                       Industry
                     </label>
                     <input
@@ -310,7 +310,7 @@ export function ContactPage() {
                 </div>
 
                 <div>
-                  <span className="font-mono-tech text-[10px] text-[#98A6BD] uppercase">
+                  <span className="font-mono-tech text-[11px] text-[#B2C0D4] uppercase">
                     Capabilities Required *
                   </span>
                   <div className="mt-4 grid grid-cols-1 gap-px border border-white/12 bg-white/12 sm:grid-cols-2">
@@ -325,11 +325,11 @@ export function ContactPage() {
                           className={`flex cursor-pointer items-center justify-between px-4 py-3.5 text-left text-xs font-semibold transition-colors ${
                             active
                               ? 'bg-[#1266F1] text-white'
-                              : 'bg-[#05070D] text-[#98A6BD] hover:bg-[#07152E] hover:text-white'
+                              : 'bg-[#05070D] text-[#B2C0D4] hover:bg-[#07152E] hover:text-white'
                           }`}
                         >
                           <span>{svc.name}</span>
-                          <span className="font-mono text-[10px] text-[#D9A52A]">
+                          <span className="font-mono text-[11px] text-[#D9A52A]">
                             {active ? 'ACTIVE' : 'ADD'}
                           </span>
                         </button>
@@ -342,7 +342,7 @@ export function ContactPage() {
                 </div>
 
                 <div>
-                  <label htmlFor="budget" className="font-mono-tech text-[10px] text-[#98A6BD] uppercase">
+                  <label htmlFor="budget" className="font-mono-tech text-[11px] text-[#B2C0D4] uppercase">
                     Estimated Budget
                   </label>
                   <select
@@ -360,7 +360,7 @@ export function ContactPage() {
                 </div>
 
                 <div>
-                  <label htmlFor="details" className="font-mono-tech text-[10px] text-[#98A6BD] uppercase">
+                  <label htmlFor="details" className="font-mono-tech text-[11px] text-[#B2C0D4] uppercase">
                     Project Details *
                   </label>
                   <textarea
@@ -384,7 +384,7 @@ export function ContactPage() {
                 )}
 
                 <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
-                  <p className="text-xs text-[#98A6BD]">
+                  <p className="text-xs text-[#B2C0D4]">
                     Saved securely to Firestore for admin review.
                   </p>
                   <MagneticButton>
@@ -414,10 +414,10 @@ export function ContactPage() {
               </div>
 
               <div className="p-7">
-                <p className="font-mono-tech text-[10px] text-[#D9A52A] uppercase">
+                <p className="font-mono-tech text-[11px] text-[#D9A52A] uppercase">
                   Official Contact Placeholders
                 </p>
-                <ul className="mt-5 space-y-4 text-sm text-[#98A6BD]">
+                <ul className="mt-5 space-y-4 text-sm text-[#B2C0D4]">
                   <li className="flex items-start gap-3">
                     <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#32A9FF]" aria-hidden="true" />
                     <span>{SITE_CONFIG.contactEmail}</span>
@@ -432,14 +432,14 @@ export function ContactPage() {
                   </li>
                 </ul>
 
-                <div className="mt-6 border-t border-white/10 pt-5 text-xs text-[#98A6BD]">
-                  <p className="font-mono-tech text-[10px] text-white uppercase">
+                <div className="mt-6 border-t border-white/10 pt-5 text-xs text-[#B2C0D4]">
+                  <p className="font-mono-tech text-[11px] text-white uppercase">
                     WhatsApp Channel
                   </p>
                   <p className="mt-1">{SITE_CONFIG.whatsappPlaceholder}</p>
                 </div>
-                <div className="mt-5 border-t border-white/10 pt-5 text-xs text-[#98A6BD]">
-                  <p className="font-mono-tech text-[10px] text-white uppercase">Social Links</p>
+                <div className="mt-5 border-t border-white/10 pt-5 text-xs text-[#B2C0D4]">
+                  <p className="font-mono-tech text-[11px] text-white uppercase">Social Links</p>
                   <p className="mt-1">[OFFICIAL SOCIAL LINKS]</p>
                 </div>
               </div>

@@ -117,7 +117,7 @@ export function SocialMediaPage() {
                   type="button"
                   onClick={() => setSelected(fmt)}
                   className={`cursor-pointer rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
-                    selected === fmt ? 'bg-[#1266F1] text-white' : 'text-[#98A6BD] hover:text-white'
+                    selected === fmt ? 'bg-[#1266F1] text-white' : 'text-[#B2C0D4] hover:text-white'
                   }`}
                 >
                   {fmt}
@@ -146,7 +146,7 @@ export function SocialMediaPage() {
                     {item.format} · {item.platform}
                   </p>
                   <h3 className="font-display mt-2 text-2xl font-bold text-white">{item.title}</h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-[#98A6BD]">{item.note}</p>
+                  <p className="mt-2.5 text-sm leading-relaxed text-[#B2C0D4]">{item.note}</p>
                 </div>
               </article>
             ))}

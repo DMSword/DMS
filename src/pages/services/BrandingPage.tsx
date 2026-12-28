@@ -56,7 +56,7 @@ export function BrandingPage() {
           <h1 className="font-display mt-4 max-w-4xl text-[clamp(2.4rem,4.6vw,4.25rem)] leading-[1.04] font-extrabold text-white">
             Make your brand unforgettable.
           </h1>
-          <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#98A6BD] sm:text-lg">
+          <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#B2C0D4] sm:text-lg">
             Cohesive identity systems built to command immediate recognition across websites, paid
             media, social feeds, and print collateral.
           </p>
@@ -89,7 +89,7 @@ export function BrandingPage() {
                   type="button"
                   onClick={() => setStageId(st.id)}
                   className={`cursor-pointer rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
-                    st.id === stageId ? 'bg-[#D9A52A] text-[#05070D]' : 'text-[#98A6BD] hover:text-white'
+                    st.id === stageId ? 'bg-[#D9A52A] text-[#05070D]' : 'text-[#B2C0D4] hover:text-white'
                   }`}
                 >
                   {st.label}
@@ -127,7 +127,7 @@ export function BrandingPage() {
               <h3 className="font-display mt-3 text-3xl font-extrabold text-white">
                 {stage.label.replace(/^\d+\.\s*/, '')}
               </h3>
-              <p className="mt-4 text-base leading-relaxed text-[#98A6BD]">{stage.note}</p>
+              <p className="mt-4 text-base leading-relaxed text-[#B2C0D4]">{stage.note}</p>
 
               {/* Official Brand Color System Swatches */}
               <div className="mt-8 grid grid-cols-4 gap-3 border-t border-white/10 pt-6">
@@ -143,7 +143,7 @@ export function BrandingPage() {
                       style={{ backgroundColor: c.hex }}
                     />
                     <p className="mt-2 text-[11px] font-medium text-white">{c.name}</p>
-                    <p className="font-mono text-[10px] text-[#98A6BD]">{c.hex}</p>
+                    <p className="font-mono text-[11px] text-[#B2C0D4]">{c.hex}</p>
                   </div>
                 ))}
               </div>

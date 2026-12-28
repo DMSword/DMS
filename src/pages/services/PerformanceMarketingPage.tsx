@@ -53,7 +53,7 @@ export function PerformanceMarketingPage() {
           <h1 className="font-display mt-4 max-w-4xl text-[clamp(2.4rem,4.6vw,4.25rem)] leading-[1.04] font-extrabold text-white">
             Turn every click into an opportunity.
           </h1>
-          <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#98A6BD] sm:text-lg">
+          <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#B2C0D4] sm:text-lg">
             A disciplined paid acquisition command center aligning channel spend, conversion
             tracking, landing page clarity, and executive reporting.
           </p>
@@ -86,7 +86,7 @@ export function PerformanceMarketingPage() {
               <h2 className="font-display mt-2 text-3xl font-extrabold text-white sm:text-4xl">
                 Every core metric tracked in one view.
               </h2>
-              <p className="mt-2 max-w-2xl text-xs text-[#98A6BD]">
+              <p className="mt-2 max-w-2xl text-xs text-[#B2C0D4]">
                 All figures below are illustrative demonstration values showing how campaign
                 reporting is structured—never actual client performance.
               </p>
@@ -96,7 +96,7 @@ export function PerformanceMarketingPage() {
                 type="button"
                 onClick={() => setRange('30d')}
                 className={`cursor-pointer rounded-lg px-4 py-2 text-xs font-semibold whitespace-nowrap shrink-0 transition-colors ${
-                  range === '30d' ? 'bg-[#1266F1] text-white' : 'text-[#98A6BD] hover:text-white'
+                  range === '30d' ? 'bg-[#1266F1] text-white' : 'text-[#B2C0D4] hover:text-white'
                 }`}
               >
                 30 Days (Sample)
@@ -105,7 +105,7 @@ export function PerformanceMarketingPage() {
                 type="button"
                 onClick={() => setRange('90d')}
                 className={`cursor-pointer rounded-lg px-4 py-2 text-xs font-semibold whitespace-nowrap shrink-0 transition-colors ${
-                  range === '90d' ? 'bg-[#1266F1] text-white' : 'text-[#98A6BD] hover:text-white'
+                  range === '90d' ? 'bg-[#1266F1] text-white' : 'text-[#B2C0D4] hover:text-white'
                 }`}
               >
                 90 Days (Sample)
@@ -120,7 +120,7 @@ export function PerformanceMarketingPage() {
                 key={metric.key}
                 className="rounded-xl border border-white/10 bg-[#05070D] p-5"
               >
-                <p className="text-xs text-[#98A6BD]">{metric.label}</p>
+                <p className="text-xs text-[#B2C0D4]">{metric.label}</p>
                 <p className="font-mono mt-2 text-2xl font-medium tabular-nums text-white">
                   {metric.value}
                 </p>
@@ -136,11 +136,11 @@ export function PerformanceMarketingPage() {
                 <h3 className="font-display text-xl font-bold text-white">
                   Spend vs. Modelled Revenue — {current.label}
                 </h3>
-                <p className="mt-1 text-xs text-[#98A6BD]">
+                <p className="mt-1 text-xs text-[#B2C0D4]">
                   Sample visualization illustrating budget pacing against attributed return.
                 </p>
               </div>
-              <div className="flex items-center gap-5 text-xs text-[#98A6BD]">
+              <div className="flex items-center gap-5 text-xs text-[#B2C0D4]">
                 <span className="inline-flex items-center gap-2">
                   <span className="h-2.5 w-2.5 rounded-sm bg-[#1266F1]" /> Modelled Revenue
                 </span>
@@ -163,8 +163,8 @@ export function PerformanceMarketingPage() {
                     </linearGradient>
                   </defs>
                   <CartesianGrid stroke="rgba(255,255,255,0.06)" vertical={false} />
-                  <XAxis dataKey="week" stroke="#98A6BD" fontSize={12} tickLine={false} />
-                  <YAxis stroke="#98A6BD" fontSize={12} tickLine={false} />
+                  <XAxis dataKey="week" stroke="#B2C0D4" fontSize={12} tickLine={false} />
+                  <YAxis stroke="#B2C0D4" fontSize={12} tickLine={false} />
                   <Tooltip
                     contentStyle={{
                       backgroundColor: '#07152E',
@@ -246,7 +246,7 @@ export function PerformanceMarketingPage() {
               <h3 className="font-display mt-3 text-3xl font-extrabold text-white">
                 {CONVERSION_FUNNEL[activeFunnelIdx].stage}
               </h3>
-              <p className="mt-4 text-base leading-relaxed text-[#98A6BD]">
+              <p className="mt-4 text-base leading-relaxed text-[#B2C0D4]">
                 {CONVERSION_FUNNEL[activeFunnelIdx].note}. We audit friction before and after this
                 exact transition so incremental clicks turn into qualified commercial outcomes.
               </p>
